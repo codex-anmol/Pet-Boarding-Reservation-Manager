@@ -1,4 +1,3 @@
-//Hi this is my project
 /*# Pet Boarding Centre Reservation Management System
 
 ### 1. Introduction
@@ -84,3 +83,32 @@ The main objective of this project is to make pet boarding reservations easier, 
 ### 10. Conclusion
 
 This project demonstrates the practical implementation of C++ OOPs concepts such as classes, objects, constructors, static data members, static member functions, arrays of objects, and exception handling. It provides a simple way to manage pet boarding reservations efficiently.*/
+#include <iostream>//static member fun,exceptional handling for kennel reservation, array of objects, bill calculation
+#include <string>
+using namespace std;
+class Kennel {
+private:
+    int kennelID;
+    string size;
+    double dailyRate;
+public:
+    Kennel(int id, const string& kSize, double rate);
+    int getKennelID() const;
+    string getSize() const;
+    double getDailyRate() const;
+};
+class Pet{
+private:
+    string name;
+    string size;
+public:
+    Pet(const string& pName, const string& pSize);
+    string getName() const;
+    string getSize() const;
+};
+class BoardingCentre {
+private:
+    Kennel* kennels;
+    int numKennels;
+    static int totalReservations;  
+};
