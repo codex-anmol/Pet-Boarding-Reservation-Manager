@@ -1,114 +1,328 @@
-/*# Pet Boarding Centre Reservation Management System
 
-### 1. Introduction
-
-My project is a Pet Boarding Centre Reservation Management System developed using C++. It is designed to manage kennel bookings for pets such as dogs and cats.
-
-A pet boarding centre provides temporary accommodation for pets when their owners are travelling or unavailable.
-
-The system manages kennel availability, reservation dates, pet size compatibility, booking charges, and total reservations.
-
-### 2. Kennel Management
-
-A kennel is a separate room or cage where a pet stays.
-
-Each kennel has:
-- Kennel ID
-- Kennel size (Small, Medium, Large)
-- Daily rental rate
-
-Different kennels have different daily charges depending on their size.
-
-### 3. Reservation Management
-
-Customers can reserve a kennel for a particular period.
-
-The system takes reservation details such as:
-- Customer details
-- Pet name and size
-- Kennel number
-- Check-in date
-- Check-out date
-
-Before confirming a reservation, the system checks whether the selected kennel is available.
-
-### 4. Static Data Member
-
-A static data member is shared by all objects of a class.
-
-In this project, a static variable maintains the total number of reservations made.
-
-Whenever a new reservation is successfully created, the reservation counter increases.
-
-### 5. Static Member Function
-
-A static member function is used to display the total reservation count or occupancy information.
-
-It can be called directly using the class name without creating an object.
-
-### 6. Exception Handling
-
-Exception handling is used to manage errors and prevent invalid reservations.
-
-There are two main exceptions in this project.
-
-**Overlapping Reservation:** If a customer tries to book the same kennel for dates that overlap with an existing reservation, the system throws an exception.
-
-**Incompatible Pet Size:** If a customer selects a small kennel for a large pet, the system throws an exception because the kennel is unsuitable.
-
-We use try, throw, and catch to handle these exceptions.
-
-### 7. Array of Objects
-
-An array of objects is used to store multiple kennel records.
-
-Each array element represents an individual kennel containing its own ID, size, and daily rate.
-
-This makes kennel management easier.
-
-### 8. Bill Calculation
-
-After a successful reservation, the system calculates the total boarding charges.
-
-Formula:
-
-Total Bill = Daily Rate × Number of Days
-
-For example, if the daily rate is ₹500 and the pet stays for 5 days, the total bill will be ₹2,500.
-
-### 9. Main Objective
-
-The main objective of this project is to make pet boarding reservations easier, prevent double bookings, ensure pet safety through size compatibility, maintain reservation records, and calculate accurate boarding bills.
-
-### 10. Conclusion
-
-This project demonstrates the practical implementation of C++ OOPs concepts such as classes, objects, constructors, static data members, static member functions, arrays of objects, and exception handling. It provides a simple way to manage pet boarding reservations efficiently.*/
-#include <iostream>//static member fun,exceptional handling for kennel reservation, array of objects, bill calculation
+#include <iostream>
 #include <string>
 using namespace std;
-class Kennel {
-private:
+
+// Class 1: Kennel
+class Kennel
+{
+public:
     int kennelID;
     string size;
-    double dailyRate;
+    int dailyRate;
+
+    // Constructor
+    Kennel()
+    {
+        kennelID = 0;
+        size = "";
+        dailyRate = 0;
+    }
+
+    Kennel(int id, string s, int rate)
+    {
+        kennelID = id;
+        size = s;
+        dailyRate = rate;
+    }
+
+    void displayKennel()
+    {
+        cout << "Kennel ID: " << kennelID
+             << " | Size: " << size
+             << " | Daily Rate: Rs." << dailyRate << endl;
+    }
+};
+
+
+// Class 2: Pet
+class Pet
+{
 public:
-    Kennel(int id, const string& kSize, double rate);
-    int getKennelID() const;
-    string getSize() const;
-    double getDailyRate() const;
+    string petName;
+    string petSize;
+
+    // Constructor
+    Pet(string name, string size)
+    {
+        petName = name;
+        petSize = size;
+    }
 };
-class Pet{
+
+
+// Class 3: BoardingCenter
+class BoardingCenter
+{
 private:
-    string name;
-    string size;
+
+    // Array of kennel objects
+    Kennel kennels[3];
+
+    // Reservation records
+    struct Reservation
+    {
+        string customerName;
+        string petName;
+        int kennelID;
+        int checkIn;
+        int checkOut;
+        int amount;
+    };
+
+    Reservation records[20];
+    int recordCount;
+
+    // Static data member
+    static int totalReservations;
+
 public:
-    Pet(const string& pName, const string& pSize);
-    string getName() const;
-    string getSize() const;
+
+    // Constructor
+    BoardingCenter()
+    {
+        kennels[0] = Kennel(101, "Small", 300);
+        kennels[1] = Kennel(102, "Medium", 500);
+        kennels[2] = Kennel(103, "Large", 700);
+
+        recordCount = 0;
+    }
+
+    // Display all kennels
+    void displayKennels()
+    {
+        cout << "\nAvailable Kennels:\n";
+
+        for (int i = 0; i < 3; i++)
+        {
+            kennels[i].displayKennel();
+        }
+    }
+
+    // Check pet size compatibility
+    bool checkCompatibility(string petSize, string kennelSize)
+    {
+        int pet, kennel;
+
+        if (petSize == "Small")
+            pet = 1;
+        else if (petSize == "Medium")
+            pet = 2;
+        else
+            pet = 3;
+
+        if (kennelSize == "Small")
+            kennel = 1;
+        else if (kennelSize == "Medium")
+            kennel = 2;
+        else
+            kennel = 3;
+
+        return kennel >= pet;
+    }
+
+    // Make reservation
+    void makeReservation()
+    {
+        string customer, petName, petSize;
+        int id, checkIn, checkOut;
+        int rate = 0;
+
+        cout << "\nEnter Customer Name: ";
+        cin >> customer;
+
+        cout << "Enter Pet Name: ";
+        cin >> petName;
+
+        cout << "Enter Pet Size (Small/Medium/Large): ";
+        cin >> petSize;
+
+        cout << "Enter Kennel ID: ";
+        cin >> id;
+
+        cout << "Enter Check-in Day: ";
+        cin >> checkIn;
+
+        cout << "Enter Check-out Day: ";
+        cin >> checkOut;
+
+        try
+        {
+            if (checkOut <= checkIn)
+            {
+                throw "Invalid reservation dates!";
+            }
+
+            int index = -1;
+
+            // Find selected kennel
+            for (int i = 0; i < 3; i++)
+            {
+                if (kennels[i].kennelID == id)
+                {
+                    index = i;
+                    break;
+                }
+            }
+
+            if (index == -1)
+            {
+                throw "Invalid Kennel ID!";
+            }
+
+            // Check pet size
+            if (!checkCompatibility(petSize, kennels[index].size))
+            {
+                throw "Incompatible Pet Size! Select a bigger kennel.";
+            }
+
+            // Check overlapping reservations
+            for (int i = 0; i < recordCount; i++)
+            {
+                if (records[i].kennelID == id &&
+                    checkIn < records[i].checkOut &&
+                    checkOut > records[i].checkIn)
+                {
+                    throw "Kennel already booked for these dates!";
+                }
+            }
+
+            if (recordCount >= 20)
+            {
+                throw "Reservation storage is full!";
+            }
+
+            // Calculate bill
+            rate = kennels[index].dailyRate;
+
+            int days = checkOut - checkIn;
+            int bill = rate * days;
+
+            // Store reservation
+            records[recordCount].customerName = customer;
+            records[recordCount].petName = petName;
+            records[recordCount].kennelID = id;
+            records[recordCount].checkIn = checkIn;
+            records[recordCount].checkOut = checkOut;
+            records[recordCount].amount = bill;
+
+            recordCount++;
+
+            // Increase static counter
+            totalReservations++;
+
+            cout << "\nReservation Successful!\n";
+
+            cout << "\n----- BILL DETAILS -----\n";
+            cout << "Customer Name: " << customer << endl;
+            cout << "Pet Name: " << petName << endl;
+            cout << "Kennel ID: " << id << endl;
+            cout << "Total Days: " << days << endl;
+            cout << "Daily Rate: Rs." << rate << endl;
+            cout << "Total Bill: Rs." << bill << endl;
+        }
+
+        catch (const char* error)
+        {
+            cout << "\nReservation Failed: " << error << endl;
+        }
+    }
+
+    // Static member function
+    static void displayOccupancy()
+    {
+        cout << "\nTotal Reservations: "
+             << totalReservations << endl;
+    }
+
+    // Display all reservations
+    void displayReservations()
+    {
+        cout << "\n----- RESERVATION RECORDS -----\n";
+
+        if (recordCount == 0)
+        {
+            cout << "No reservations found.\n";
+            return;
+        }
+
+        for (int i = 0; i < recordCount; i++)
+        {
+            cout << "\nCustomer: "
+                 << records[i].customerName;
+
+            cout << "\nPet: "
+                 << records[i].petName;
+
+            cout << "\nKennel ID: "
+                 << records[i].kennelID;
+
+            cout << "\nCheck-in: "
+                 << records[i].checkIn;
+
+            cout << "\nCheck-out: "
+                 << records[i].checkOut;
+
+            cout << "\nBill: Rs."
+                 << records[i].amount << endl;
+        }
+    }
 };
-class BoardingCentre {
-private:
-    Kennel* kennels;
-    int numKennels;
-    static int totalReservations;  
-};
+
+
+// Definition of static data member
+int BoardingCenter::totalReservations = 0;
+
+
+// Main Function
+int main()
+{
+    BoardingCenter center;
+
+    int choice;
+
+    do
+    {
+        cout << "\n\n================================";
+        cout << "\n PET BOARDING CENTRE MANAGEMENT";
+        cout << "\n================================";
+
+        cout << "\n1. Display Kennels";
+        cout << "\n2. Make Reservation";
+        cout << "\n3. Display Reservations";
+        cout << "\n4. Display Occupancy";
+        cout << "\n5. Exit";
+
+        cout << "\n\nEnter Your Choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            center.displayKennels();
+            break;
+
+        case 2:
+            center.makeReservation();
+            break;
+
+        case 3:
+            center.displayReservations();
+            break;
+
+        case 4:
+            BoardingCenter::displayOccupancy();
+            break;
+
+        case 5:
+            cout << "\nThank You for Using the System!";
+            break;
+
+        default:
+            cout << "\nInvalid Choice!";
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
