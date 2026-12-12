@@ -1,13 +1,13 @@
-# 🐾 Pet Boarding Centre Management System
+#  Pet Boarding Centre Management System
 
-## 📌 About the Project
+## About the Project
 The Pet Boarding Centre Management System is a C++ based project that manages pet kennel reservations.
 
 It allows users to reserve kennels for pets according to their size and calculates the total stay bill based on the number of days.
 
 The project uses Object-Oriented Programming (OOP) concepts such as classes, objects, constructors, static members, arrays of objects and exception handling.
 
-## 🚀 Features
+##  Features
 
 - Manage pet details.
 - Store kennel information.
@@ -21,13 +21,13 @@ The project uses Object-Oriented Programming (OOP) concepts such as classes, obj
 - Count total reservations using static members.
 - Display total occupancy.
 
-## 🛠️ Technologies Used
+##  Technologies Used
 
 - **Programming Language:** C++
 - **IDE:** Visual Studio Code
 - **Header Files:** iostream, string
 
-## 📚 OOP Concepts Used
+##  OOP Concepts Used
 
 1. **Classes and Objects:** Three classes: Pet, Kennel and BoardingCenter.
 2. **Constructors:** Initialize pet and kennel details.
@@ -36,7 +36,7 @@ The project uses Object-Oriented Programming (OOP) concepts such as classes, obj
 5. **Array of Objects:** Store multiple kennel objects.
 6. **Exception Handling:** Handle booking errors using try, throw and catch.
 
-## 🏠 Kennel Details
+##  Kennel Details
 
 | Kennel ID | Pet Size | Daily Rate |
 |---|---|---|
@@ -56,25 +56,16 @@ Example:
 - Stay Duration: 3 Days
 - **Total Bill: ₹900**
 
-## ⚠️ Exception Handling
+##  Exception Handling
 
 The project handles two major reservation errors:
 
 - **Double Booking:** If a kennel is already reserved, another reservation is rejected.
 - **Incompatible Pet Size:** If the pet's size does not match the kennel's allowed size, the reservation is rejected.
 
-## ▶️ How to Run the Project
 
-1. Download or clone this repository.
-2. Open the project folder in Visual Studio Code.
-3. Create or open the C++ source file.
-4. Compile the program using:
 
-```bash
-g++ main.cpp -o petboarding
-```
-
-## 📸 Expected Output
+##  Expected Output
 
 The program displays:
 
@@ -85,11 +76,11 @@ The program displays:
 - Exception messages for invalid reservations.
 - Total successful reservations.
 
-## 🎯 Project Objective
+##  Project Objective
 
 The main objective of this project is to understand how C++ Object-Oriented Programming concepts can be used to develop a simple real-world reservation management system.
 
-## 👩‍💻 Author
+##  Author
 
 **Anmol Sharma**
 
